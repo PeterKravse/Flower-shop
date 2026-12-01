@@ -1,0 +1,82 @@
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Georgia, serif; background-color: #f29aaa; color: #24131a; }
+:focus-visible { outline: 2px solid #a33d70; outline-offset: 2px; }
+
+.zgornji { background-color: #fff0ed; padding: 10px; text-align: center; }
+
+header { background-color: #ffc3ce; padding: 20px; display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 10px; }
+h1 { color: #a33d70; margin: 5px; }
+input, select { padding: 10px; border: 1px solid #aaa; font-family: inherit; }
+button, .gumb { padding: 10px; background-color: #a33d70; color: white; border: none; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; }
+button:hover, .gumb:hover { background-color: #84305a; }
+
+nav { background-color: #e88da0; padding: 15px; text-align: center; }
+nav a { color: black; text-decoration: none; margin: 15px; font-weight: bold; }
+nav a:hover, nav a.aktiven { color: #fff; text-decoration: underline; }
+
+main { display: flex; gap: 20px; margin: 20px auto; max-width: 1100px; padding: 10px; }
+.glavno { background-color: #a86d78; background-image: url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80"); background-size: cover; background-position: center; color: white; padding: 25px; min-height: 430px; flex: 2; text-shadow: 1px 1px 3px black; }
+.desno { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+.kartica { background-color: #fff0ed; padding: 25px; text-align: center; min-height: 100px; display: flex; align-items: center; justify-content: center; color: #a33d70; font-size: 24px; background-size: cover; background-position: center; text-decoration: none; transition: transform 0.2s; }
+.kartica:hover { transform: scale(1.02); }
+.kartica:nth-child(1) { background-image: url("https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=600&q=80"); }
+.kartica:nth-child(2) { background-image: url("https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=600&q=80"); }
+.kartica span { background-color: #fff0ed; padding: 10px; }
+
+footer { text-align: center; padding: 20px; color: #a33d70; }
+
+.trgovina { max-width: 1100px; margin: 0 auto 20px; padding: 10px; }
+.trgovina h2 { color: #a33d70; text-align: center; }
+.izdelki { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.izdelek { background: #fff0ed; padding: 16px; position: relative; display: flex; flex-direction: column; gap: 10px; transition: box-shadow 0.2s; }
+.izdelek:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
+.izdelek[hidden] { display: none; }
+.izdelek h4 { margin: 0; color: #a33d70; font-size: 18px; }
+.izdelek .slika { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 72px; background: #ffc3ce; object-fit: cover; width: 100%; }
+.oznaka { position: absolute; top: 8px; right: 8px; background: #a33d70; color: white; font-size: 11px; padding: 3px 7px; }
+.oznaka.sale { background: #c0392b; }
+.dodaj { width: 100%; }
+.dodaj.sekundarni { background: #777; }
+.dodaj:disabled { opacity: 0.6; cursor: wait; }
+.ni-rezultatov { text-align: center; padding: 24px 0; }
+
+.racun { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.racun a { color: #a33d70; font-weight: bold; text-decoration: none; }
+.kosarica-gumb { margin-left: 8px; }
+.vsebina-obrazca { max-width: 520px; margin: 20px auto; padding: 20px; background: #fff0ed; }
+.vsebina-obrazca a { color: #a33d70; }
+.vsebina-obrazca h2 { color: #a33d70; }
+.obrazec { display: grid; gap: 10px; margin: 12px 0; }
+.obrazec label { display: grid; gap: 4px; font-size: 13px; }
+.napaka { color: #c0392b; }
+.narocilo { border: 1px solid #e0b4bd; padding: 10px; margin: 12px 0; background: white; }
+.narocilo h3 { font-size: 15px; margin: 0 0 6px; }
+
+.zastor { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 90; }
+.zastor[hidden] { display: none; }
+.predal { position: fixed; top: 0; right: 0; height: 100%; width: min(380px, 92vw); background: white; z-index: 100; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.25s ease; box-shadow: -2px 0 10px rgba(0, 0, 0, 0.25); }
+.predal.odprt { transform: translateX(0); }
+.predal-glava { display: flex; justify-content: space-between; align-items: center; padding: 14px; background: #a33d70; color: white; }
+.predal-glava h2 { margin: 0; font-size: 20px; }
+.predal-glava button { background: none; font-size: 20px; padding: 4px 8px; }
+.predal-seznam { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.predal-seznam li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 12px 14px; border-bottom: 1px solid #eee; font-size: 14px; }
+.predal-seznam .ime { font-weight: bold; }
+.predal-seznam .cena { text-align: right; }
+.kolicina { display: flex; align-items: center; gap: 6px; }
+.kolicina button { width: 28px; height: 28px; padding: 0; background: white; color: #a33d70; border: 1px solid #a33d70; }
+.odstrani { background: none; color: #c0392b; font-size: 12px; padding: 0; text-align: right; }
+.odstrani:hover { background: none; text-decoration: underline; }
+.predal-prazno { padding: 24px 14px; color: #666; }
+.predal-noga { padding: 14px; border-top: 1px solid #ddd; display: grid; gap: 8px; }
+.skupaj { display: flex; justify-content: space-between; font-size: 18px; }
+.sporocilo { font-size: 13px; min-height: 16px; margin: 0; color: #84305a; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .predal, .kartica { transition: none; }
+}
+@media (max-width: 700px) {
+    main { flex-direction: column; }
+    nav a { display: inline-block; margin: 8px; }
+}
